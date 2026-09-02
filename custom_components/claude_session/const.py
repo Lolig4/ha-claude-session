@@ -26,10 +26,14 @@ DEFAULT_USAGE_INTERVAL = 300             # 5 minutes
 MIN_USAGE_INTERVAL = 1                   # 0 disables, otherwise at least 1 s
 DEFAULT_PING_MODEL = "claude-opus-4-8"   # matches api.py DEFAULT_MODEL
 
-# HA device pages sort entities alphabetically by name, so these labels are
-# picked to sort into the desired order (digits sort before letters):
-# "5-hour" < "7-day". Unknown windows fall back to a title-cased name and sort
-# after these alphabetically.
+# HA device pages have no ordering field: they sort entities alphabetically by
+# display name. Names are therefore picked so that alphabetical order is the
+# order we want (digits sort before letters):
+#   Claude usage 5-hour
+#   Claude usage 7-day
+#   Claude usage credits percent
+#   Claude usage credits spent
+# Unknown windows fall back to a title-cased name and sort after these.
 USAGE_WINDOW_LABELS = {
     "five_hour": "5-hour",
     "seven_day": "7-day",

@@ -130,7 +130,7 @@ class ClaudeCreditAmountSensor(ClaudeCreditBase):
         """Initialize the credit amount sensor."""
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"{entry.entry_id}_credit_usage_amount"
-        self._attr_name = "Claude credit usage"
+        self._attr_name = "Claude usage credits spent"
 
     @property
     def native_unit_of_measurement(self):
@@ -167,7 +167,7 @@ class ClaudeCreditPercentSensor(ClaudeCreditBase):
         """Initialize the credit percentage sensor."""
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"{entry.entry_id}_credit_usage_percent"
-        self._attr_name = "Claude credit usage percent"
+        self._attr_name = "Claude usage credits percent"
 
     @property
     def native_value(self):
