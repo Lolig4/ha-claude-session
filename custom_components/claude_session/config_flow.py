@@ -15,6 +15,7 @@ from .const import (
     CONF_EMAIL,
     CONF_IMAP_HOST,
     CONF_IMAP_PASSWORD,
+    CONF_IMAP_PASSWORD_KEEP,
     CONF_IMAP_PORT,
     CONF_ORGANIZATION_ID,
     CONF_PING_MODEL,
@@ -236,7 +237,8 @@ class ClaudeSessionOptionsFlow(config_entries.OptionsFlow):
                     data[CONF_EMAIL],
                     user_input.get(CONF_IMAP_HOST),
                     user_input.get(CONF_IMAP_PORT),
-                    user_input.get(CONF_IMAP_PASSWORD) or data.get(CONF_IMAP_PASSWORD),
+                    user_input.get(CONF_IMAP_PASSWORD_KEEP)
+                    or data.get(CONF_IMAP_PASSWORD),
                 )
                 data.update(
                     {
@@ -275,7 +277,7 @@ class ClaudeSessionOptionsFlow(config_entries.OptionsFlow):
                 vol.Required(
                     CONF_IMAP_PORT, default=data.get(CONF_IMAP_PORT, DEFAULT_IMAP_PORT)
                 ): _port_selector(),
-                vol.Optional(CONF_IMAP_PASSWORD): _PASSWORD,
+                vol.Optional(CONF_IMAP_PASSWORD_KEEP): _PASSWORD,
             }
         )
         if user_input is not None:
