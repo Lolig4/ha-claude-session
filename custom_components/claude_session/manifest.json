@@ -1,0 +1,13 @@
+{
+  "domain": "claude_session",
+  "name": "Claude Session",
+  "codeowners": ["@Lolig4"],
+  "config_flow": true,
+  "documentation": "https://github.com/Lolig4/ha-claude-session",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [
+    "cloudscraper-enhanced @ git+https://github.com/Huangpingshan/cloudscraper-enhanced.git@master"
+  ],
+  "version": "1.0.0"
+}
